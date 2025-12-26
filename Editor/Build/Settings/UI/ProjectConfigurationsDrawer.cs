@@ -232,11 +232,15 @@ namespace SuperUnityBuild.BuildTool
                     text = tooltip;
                     config.enabled = EditorGUILayout.Toggle(config.enabled, GUILayout.ExpandWidth(false), GUILayout.MaxWidth(10));
                 }
+                
+                GUI.contentColor = key == selectedKeyChain.stringValue ? Color.green : Color.white;
 
                 if (GUILayout.Button(new GUIContent(text, tooltip), UnityBuildGUIUtility.dropdownHeaderStyle))
                 {
                     selectedKeyChain.stringValue = key;
                 }
+                
+                GUI.contentColor = Color.white;
             }
             else if (treeView.boolValue)
             {
